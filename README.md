@@ -8,8 +8,7 @@
 
 # Usage
 
-
-**Go**
+### Go
 
 You can import **go-counter** as a library with:
 
@@ -17,11 +16,17 @@ You can import **go-counter** as a library with:
 import (
   "github.com/spatialcurrent/go-counter/counter"
 )
-...
-
-c := counter.New()
-...
 ```
+
+See [counter](https://godoc.org/github.com/spatialcurrent/go-counter/pkg/counter) in GoDoc for information on how to use Go API.
+
+### CLI
+
+
+
+# Testing
+
+To run Go tests use `make test` (or `bash scripts/test.sh`), which runs unit tests, `go vet`, `go vet with shadow`, [errcheck](https://github.com/kisielk/errcheck), [ineffassign](https://github.com/gordonklaus/ineffassign), [staticcheck](https://staticcheck.io/), and [misspell](https://github.com/client9/misspell).
 
 # Contributing
 
