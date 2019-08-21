@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/spatialcurrent/go-counter.svg)](https://travis-ci.org/spatialcurrent/go-counter) [![Go Report Card](https://goreportcard.com/badge/spatialcurrent/go-counter)](https://goreportcard.com/report/spatialcurrent/go-counter)  [![GoDoc](https://godoc.org/github.com/spatialcurrent/go-counter?status.svg)](https://godoc.org/github.com/spatialcurrent/go-counter) [![license](http://img.shields.io/badge/license-MIT-red.svg?style=flat)](https://github.com/spatialcurrent/go-counter/blob/master/LICENSE.md)
+[![CircleCI](https://circleci.com/gh/spatialcurrent/go-counter/tree/master.svg?style=svg)](https://circleci.com/gh/spatialcurrent/go-counter/tree/master) [![Go Report Card](https://goreportcard.com/badge/spatialcurrent/go-counter)](https://goreportcard.com/report/spatialcurrent/go-counter)  [![GoDoc](https://godoc.org/github.com/spatialcurrent/go-counter?status.svg)](https://godoc.org/github.com/spatialcurrent/go-counter) [![license](http://img.shields.io/badge/license-MIT-red.svg?style=flat)](https://github.com/spatialcurrent/go-counter/blob/master/LICENSE.md)
 
 # go-counter
 
