@@ -5,7 +5,6 @@
 //
 // =================================================================
 
-// Package counter provides functions to generate a frequency histogram of values.
 package counter
 
 import (
