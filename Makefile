@@ -66,16 +66,16 @@ install:  ## Install gocat CLI on current platform
 #
 
 bin/gocounter_darwin_amd64: ## Build gocounter CLI for Darwin / amd64
-	GOOS=darwin GOARCH=amd64 go build -o $(DEST)/gocounter_darwin_amd64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/gocounter/cmd/gocounter
+	GOOS=darwin GOARCH=amd64 go build -o $(DEST)/gocounter_darwin_amd64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/go-counter/cmd/gocounter
 
 bin/gocounter_linux_amd64: ## Build gocounter CLI for Linux / amd64
-	GOOS=linux GOARCH=amd64 go build -o $(DEST)/gocounter_linux_amd64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/gocounter/cmd/gocounter
+	GOOS=linux GOARCH=amd64 go build -o $(DEST)/gocounter_linux_amd64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/go-counter/cmd/gocounter
 
 bin/gocounter_windows_amd64.exe:  ## Build gocounter CLI for Windows / amd64
-	GOOS=windows GOARCH=amd64 go build -o $(DEST)/gocounter_windows_amd64.exe -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/gocounter/cmd/gocounter
+	GOOS=windows GOARCH=amd64 go build -o $(DEST)/gocounter_windows_amd64.exe -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/go-counter/cmd/gocounter
 
 bin/gocounter_linux_arm64: ## Build gocounter CLI for Linux / arm64
-	GOOS=linux GOARCH=arm64 go build -o $(DEST)/gocounter_linux_arm64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/gocounter/cmd/gocounter
+	GOOS=linux GOARCH=arm64 go build -o $(DEST)/gocounter_linux_arm64 -gcflags="$(GCFLAGS)" -ldflags="$(LDFLAGS)" github.com/spatialcurrent/go-counter/cmd/gocounter
 
 build_cli: bin/gocounter_darwin_amd64 bin/gocounter_linux_amd64 bin/gocounter_windows_amd64.exe bin/gocounter_linux_arm64  ## Build command line programs
 

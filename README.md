@@ -4,7 +4,20 @@
 
 # Description
 
-**go-counter** is a library to calculate a frequency histogram of values.
+**go-counter** is a command line program and package for generating frequency distributions.  The **gocounter** command line program supports the following operating systems and architectures.
+
+| GOOS | GOARCH |
+| ---- | ------ |
+| darwin | amd64 |
+| linux | amd64 |
+| windows | amd64 |
+| linux | arm64 |
+
+# Installation
+
+No installation is required.  Just grab a [release](https://github.com/spatialcurrent/go-counter/releases).  You might want to rename your binary to just `gocounter` (or `counter`) for convenience.
+
+If you do have go already installed, you can just run using `go run main.go` or install with `make install`.
 
 # Usage
 
@@ -14,7 +27,7 @@ You can import **go-counter** as a library with:
 
 ```go
 import (
-  "github.com/spatialcurrent/go-counter/counter"
+  "github.com/spatialcurrent/go-counter/pkg/counter"
 )
 ```
 
@@ -22,7 +35,25 @@ See [counter](https://godoc.org/github.com/spatialcurrent/go-counter/pkg/counter
 
 ### CLI
 
+On the command line use `gocounter --help` to view usage.
 
+# Examples
+
+### Go
+
+See the examples in the [counter](https://godoc.org/github.com/spatialcurrent/go-counter/pkg/counter) package documentation.
+
+### CLI
+
+To print the 10 most frequent lines in a file as a JSON array use:
+
+```shell
+gocounter top -sejl -n 10 path/to/file
+```
+
+# Building
+
+You can build all the released artifacts using `make build` or run the make target for a specific operating system and architecture.
 
 # Testing
 

@@ -246,6 +246,34 @@ func scanWords(delim func(r rune) bool) bufio.SplitFunc {
 	})
 }
 
+func countFiles(args []string, v *viper.Viper) (counter.Counter, error) {
+	splitFunc := bufio.ScanBytes
+
+	if v.GetBool(flagSplitWords) {
+		splitFunc = scanWords(func(r rune) bool {
+			if unicode.IsSpace(r) {
+				return true
+			}
+			switch r {
+			case '!', ',', ';', '(', ')', '{', '}', '[', ']', '<', '>', '`', '|', '=':
+				return true
+			}
+			return false
+		})
+	}
+
+	if v.GetBool(flagSplitLines) {
+		splitFunc = scanLines('\n', true)
+	}
+
+	words, err := counter.CountFiles(args, splitFunc, v.GetBool(flagSkipErrors))
+	if err != nil {
+		return nil, errors.Wrap(err, "error counting words")
+	}
+
+	return words, nil
+}
+
 func main() {
 
 	root := &cobra.Command{
@@ -274,24 +302,7 @@ func main() {
 				return errConfig
 			}
 
-			splitFunc := bufio.ScanBytes
-			if v.GetBool(flagSplitWords) {
-				splitFunc = scanWords(func(r rune) bool {
-					if unicode.IsSpace(r) {
-						return true
-					}
-					switch r {
-					case '!', ',', ';', '(', ')', '{', '}', '[', ']', '<', '>', '`', '|', '=':
-						return true
-					}
-					return false
-				})
-			}
-			if v.GetBool(flagSplitLines) {
-				splitFunc = scanLines('\n', true)
-			}
-
-			words, err := counter.CountFiles(args, splitFunc, v.GetBool(flagSkipErrors))
+			words, err := countFiles(args, v)
 			if err != nil {
 				return errors.Wrap(err, "error counting words")
 			}
@@ -327,24 +338,7 @@ func main() {
 				return errConfig
 			}
 
-			splitFunc := bufio.ScanBytes
-			if v.GetBool(flagSplitWords) {
-				splitFunc = scanWords(func(r rune) bool {
-					if unicode.IsSpace(r) {
-						return true
-					}
-					switch r {
-					case '!', ',', ';', '(', ')', '{', '}', '[', ']', '<', '>', '`', '|', '=':
-						return true
-					}
-					return false
-				})
-			}
-			if v.GetBool(flagSplitLines) {
-				splitFunc = scanLines('\n', true)
-			}
-
-			words, err := counter.CountFiles(args, splitFunc, v.GetBool(flagSkipErrors))
+			words, err := countFiles(args, v)
 			if err != nil {
 				return errors.Wrap(err, "error counting words")
 			}
@@ -382,24 +376,7 @@ func main() {
 				return errConfig
 			}
 
-			splitFunc := bufio.ScanBytes
-			if v.GetBool(flagSplitWords) {
-				splitFunc = scanWords(func(r rune) bool {
-					if unicode.IsSpace(r) {
-						return true
-					}
-					switch r {
-					case '!', ',', ';', '(', ')', '{', '}', '[', ']', '<', '>', '`', '|', '=':
-						return true
-					}
-					return false
-				})
-			}
-			if v.GetBool(flagSplitLines) {
-				splitFunc = scanLines('\n', true)
-			}
-
-			words, err := counter.CountFiles(args, splitFunc, v.GetBool(flagSkipErrors))
+			words, err := countFiles(args, v)
 			if err != nil {
 				return errors.Wrap(err, "error counting words")
 			}
@@ -422,10 +399,7 @@ func main() {
 		Use:                   "top [-n N] [-m MIN] [-s] [-|stdin|FILE]...",
 		Short:                 "top",
 		DisableFlagsInUseLine: true,
-		Long: `Top returns at most "n" values that have occured at least "minimum" times as a slice of strings.
-If s is set to true, then the values are sorted in descending order before the "n" values are chosen.
-If you would want to get the single most frequent value then use "-s -n 1".
-    `,
+		Long:                  `top returns the most frequent words`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			v, err := initViper(cmd)
 			if err != nil {
@@ -440,24 +414,7 @@ If you would want to get the single most frequent value then use "-s -n 1".
 				return errConfig
 			}
 
-			splitFunc := bufio.ScanBytes
-			if v.GetBool(flagSplitWords) {
-				splitFunc = scanWords(func(r rune) bool {
-					if unicode.IsSpace(r) {
-						return true
-					}
-					switch r {
-					case '!', ',', ';', '(', ')', '{', '}', '[', ']', '<', '>', '`', '|', '=':
-						return true
-					}
-					return false
-				})
-			}
-			if v.GetBool(flagSplitLines) {
-				splitFunc = scanLines('\n', true)
-			}
-
-			words, err := counter.CountFiles(args, splitFunc, v.GetBool(flagSkipErrors))
+			words, err := countFiles(args, v)
 			if err != nil {
 				return errors.Wrap(err, "error counting words")
 			}
