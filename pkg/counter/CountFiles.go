@@ -11,9 +11,7 @@ package counter
 import (
 	"bufio"
 	"os"
-)
 
-import (
 	"github.com/pkg/errors"
 )
 
